@@ -21,8 +21,6 @@ func handleConn(wg *sync.WaitGroup, conn net.Conn) {
 			os.Exit(1)
 		}
 
-		fmt.Println("received", string(buff), n)
-
 		conn.Write([]byte("+PONG\r\n"))
 		fmt.Println("responded with PONG. Exiting")
 	}
