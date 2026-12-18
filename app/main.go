@@ -16,7 +16,7 @@ func handleConn(wg *sync.WaitGroup, conn net.Conn) {
 	conn.SetReadDeadline(t)
 	for {
 
-		n, err := conn.Read(buff)
+		_, err := conn.Read(buff)
 		if err != nil {
 			os.Exit(1)
 		}
